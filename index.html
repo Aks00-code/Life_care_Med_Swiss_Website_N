@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeCare Med Swiss</title>
+
+<style>
+/* DEIN GANZES CSS HIER */
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+}
+
+/* NAV, GRID usw... */
+
+/* HIER AUCH LIGHTBOX + IMAGE HOVER EINFÜGEN */
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: #f5f5f5;
+    border-radius: 8px;
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+}
+
+.product-card img:hover {
+    transform: scale(1.03);
+}
+
+/* LIGHTBOX */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+}
+
+.lightbox span {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+</style>
+
+<style>
+
+
+.lang-bar {
+text-align: right;
+padding: 10px 20px;
+background: #f3f3f3;
+}
+
+.lang-bar button {
+margin-left: 10px;
+padding: 5px 10px;
+border: none;
+cursor: pointer;
+}
+
+nav {
+background: #004aad;
+display: flex;
+justify-content: center;
+gap: 25px;
+padding: 15px;
+}
+
+nav a {
+color: white;
+text-decoration: none;
+font-weight: bold;
+}
+
+section {
+padding: 50px 20px;
+}
+
+h2 {
+text-align: center;
+color: #004aad;
+}
+
+.category-bar {
+text-align: center;
+margin: 20px 0;
+}
+
+.category-bar button {
+margin: 5px;
+padding: 10px 15px;
+border: none;
+background: #004aad;
+color: white;
+border-radius: 6px;
+cursor: pointer;
+}
+
+.product-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 20px;
+padding: 20px;
+}
+
+.product-card {
+background: white;
+padding: 15px;
+border-radius: 10px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+text-align: center;
+}
+
+
+footer {
+background: #f3f3f3;
+text-align: center;
+padding: 30px;
+margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="lang-bar">
+<button onclick="setLang('en')">EN</button>
+<button onclick="setLang('de')">DE</button>
+</div>
+
+<nav>
+<a href="#home" data-en="Home" data-de="Start">Home</a>
+<a href="#about" data-en="About Us" data-de="Über uns">About Us</a>
+<a href="#products" data-en="Products" data-de="Produkte">Products</a>
+<a href="#career" data-en="Career" data-de="Karriere">Career</a>
+<a href="#catalog" data-en="Catalog" data-de="Katalog">Catalog</a>
+</nav>
+
+<div id="lightbox" class="lightbox">
+    <span id="close">&times;</span>
+    <img id="lightbox-img">
+</div>
+
+
+<header class="hero">
+    <h1>LifeCare Med Swiss</h1>
+
+    <p data-en="Medical Devices. Quality. Precision. Switzerland."
+       data-de="Medizinprodukte. Qualität. Präzision. Schweiz.">
+</p>
+
+    <div class="contact-top">
+        📧 <a href="mailto:lifecaremedswiss@gmx.ch">lifecaremedswiss@gmx.ch</a>
+        <br>
+        📱 <a href="https://wa.me/41767487769" target="_blank">WhatsApp +41 76 748 77 69</a>
+    </div>
+</header>
+<section id="home">
+<h2>LifeCare Med Swiss</h2>
+<p style="text-align:center;"
+data-en="We stand for competitive pricing, the highest quality standards, transparent supply chains, rapid availability, regulatory responsibility, and sustainable partnerships."
+data-de="Wir stehen für effiziente Preise, höchste Qualitätsstandards, transparente Lieferketten, schnelle Verfügbarkeit, regulatorische Verantwortung und nachhaltige Partnerschaften.">
+</p>
+</section>
+
+<section id="about">
+<h2 data-en="About Us" data-de="Über uns">About Us</h2>
+
+<p style="text-align:center; max-width:800px; margin:auto;"
+data-en="LifeCare Med Swiss with roles as CH-Rep, manufacturer & importer is located in Switzerland. We are a strategic partner and manufacturer of medical devices for distributors, importers, dealers and healthcare professionals with focus on quality, efficiency in usability, price and regulatory responsibility for an optimal market access - worldwide."
+data-de="LifeCare Med Swiss mit seinen Rollen als CH Bevollmaechtigter, Hersteller und Importeur hat seinen Sitz in der Schweiz. Wir sind ein strategischer Partner und Hersteller von Medizinprodukten für Distributoren, Importeure, Haendler und Fachkraefte im Gesundheitswesen. Wir bieten kosten- und liefereffiziente Lösungen bei voller regulatorischer Verantwortung fuer einen optimalen Markteintritt - weltweit">
+</p>
+
+<h3 data-en="Core Team" data-de="Unser Core Team">Core Team</h3>
+<ul>
+<li data-en="R&D medical devices & production" data-de="F&E Medizintechnik & Produktion">
+R&D medical devices & production</li>
+<li data-en="Clinical application" data-de="Klinische Anwendung">Clinical application</li>
+<li data-en="Quality management" data-de="Qualitätsmanagement">
+Quality management
+</li>
+<li data-en="Regulatory Affairs" data-de="Regulatory Affairs"></li>
+<li data-en="Supply Chain & export documents (CH - Free Sales Certificates, COO, CoA, CoC, invoice, delivery note)" data-de="Supply Chain inkl. Exportdokumente (CH - Free Sales Certificates, COO, CoA, CoC, Rechnung, Lieferschein)"></li>
+<li data-en="Customer service & training" data-de="Kundenservice & Schulung"></li>
+<li data-en="Creation and maintenance of the technical documentations (80% faster)" data-de="Erstellung und Aufrechterhaltung der technischen Dokumentationen (80% schneller)"></li>
+<li data-en="Regulatory‑Compliance‑Check (1 day)" data-de="Regulatory‑Compliance‑Prüfungen (1 Tag)"></li>
+<li data-en="Management of Audits & Inspections" data-de="Begleitung von Audits & Inspektionen"></li>
+<li data-en="Management of clinical evaluations & PMS‑System" data-de="Management von Klinische Bewertungen & PMS‑Systemen"></li>
+<li data-en="Market access/Registration of medical devices in international countries" data-de="Markteintritt/Registrierung von Medizinprodukten in internationalen Maerkten"></li>
+</ul>
+
+
+</section>
+
+<section id="products">
+<h2 data-en="Products" data-de="Produkte">Products</h2>
+
+<div class="category-bar">
+<button onclick="showCategory('all')">All</button>
+<button onclick="showCategory('Urology')">Urology</button>
+<button onclick="showCategory('Gastroenterology')">Gastroenterology</button>
+<button onclick="showCategory('Gynaecology')">Gynaecology</button>
+</div>
+
+<div class="product-grid" id="grid"></div>
+
+</section>
+<section id="career">
+    <h2 data-en="Career" data-de="Karriere">Career</h2>
+    <p style="text-align:center;"
+       data-en="We are always looking for motivated professionals in MedTech, Sales and Engineering, Regulatory Affairs."
+       data-de="Wir suchen motivierte Fachkräfte in MedTech, Vertrieb und Engineering.">
+        We are always looking for motivated professionals in MedTech, Sales and Engineering, Regulatory Affairs.
+    </p>
+</section>
+
+<section id="catalog">
+<h2>Catalog</h2>
+</section>
+
+<footer>
+LifeCare Med Swiss<br>
+Baarerstrasse 43, 6300 Zug<br>
+Email: lifecaremedswiss@gmx.ch<br>
+WhatsApp: +41 76 748 77 69<br>
+(update June 2026)
+</footer>
+
+<script>
+
+const products = [
+// Urology
+    { name: "Urology Set", img: "images/Picture1_Urology.jpg", cat: "Urology" },
+    { name: "PTFE Guidewire", img: "images/Picture2_PTFEGuidewire.jpg", cat: "Urology" },
+    { name: "Ureteric Catheter", img: "images/Picture3_Ureteric_Catheter.jpg", cat: "Urology" },
+    { name: "Ureteral Access Sheath", img: "images/Picture4_Ureteral_Access_Sheath.jpg", cat: "Urology" },
+    { name: "Chiba Needle", img: "images/Picture5_Chiba_Needle.jpg", cat: "Urology" },
+    { name: "Introducer Needle", img: "images/Picture6_Introducer_Needle.jpg", cat: "Urology" },
+    { name: "IP Needle", img: "images/Picture7_IP_Needle.jpg", cat: "Urology" },
+    { name: "Hydro Twist Guidewire", img: "images/Picture8_Hydro_Twist_Guidewire.jpg", cat: "Urology" },
+    { name: "Hydrophilic Guidewire", img: "images/Picture9_Hydrophilic_Guidewire.jpg", cat: "Urology" },
+    { name: "Lunderquist Guidewire", img: "images/Picture10_Lunderquist_Guidewire.jpg", cat: "Urology" },
+    { name: "PTFE Guidewire", img: "images/Picture11_PTFE_Guidewire.jpg", cat: "Urology" },
+    { name: "EEC", img: "images/Picture12_EEC.jpg", cat: "Urology" },
+    { name: "Pathfinder", img: "images/Picture13_Pathfinder.jpg", cat: "Urology" },
+    { name: "Penile Clamp", img: "images/Picture14_Penile_Clamp.jpg", cat: "Urology" },
+    { name: "Tur Set", img: "images/Picture15_TurSet.jpg", cat: "Urology" },
+    { name: "Cysto Bridge", img: "images/Picture16_CystoBridge.jpg", cat: "Urology" },
+    { name: "Turp Set", img: "images/Picture17_TurpSet.jpg", cat: "Urology" },
+    { name: "Bugbee Electrode", img: "images/Picture18_Bugbee_Electrode.jpg", cat: "Urology" },
+    { name: "Turp Electrode", img: "images/Picture19_TurpElectrode.jpg", cat: "Urology" },
+    { name: "Amplatz Sheath", img: "images/Picture20_AmplatzSheath.jpg", cat: "Urology" },
+    { name: "Amplatz Dilator", img: "images/Picture21_AmplatzDilator.jpg", cat: "Urology" },
+    { name: "Fascial Dilator", img: "images/Picture22_FascialDilator.jpg", cat: "Urology" },
+    { name: "Filiform Dilator", img: "images/Picture23_FiliformDilator.jpg", cat: "Urology" },
+    { name: "Meatal Dilator", img: "images/Picture24_MeatalDilator.jpg", cat: "Urology" },
+    { name: "Metal Telescopic Dilator", img: "images/Picture25_MetalTelescopicDilator.jpg", cat: "Urology" },
+    { name: "Nephrotrack Balloon Dilator", img: "images/Picture26_NephrotrackBalloon.jpg", cat: "Urology" },
+    { name: "Nottingham One-Stop Dilator", img: "images/Picture27_Nottingham_One.jpg", cat: "Urology" },
+    { name: "Screw Dilator", img: "images/Picture28_Screw_Dilator.jpg", cat: "Urology" },
+    { name: "Ureteral Balloon Dilator", img: "images/Picture29_UreteralBalloonDilator.jpg", cat: "Urology" },
+    { name: "Ureteral Dilator", img: "images/Picture30_UreteralDilator.jpg", cat: "Urology" },
+    { name: "Urethral Dilator", img: "images/Picture31_UrethralDilator.jpg", cat: "Urology" },
+    { name: "S Shape Dilator", img: "images/Picture32_SShapeDilator.jpg", cat: "Urology" },
+    { name: "Foley Balloon Catheter", img: "images/Picture33_FoleyBalloonCat.jpg", cat: "Urology" },
+    { name: "Nephrostomy Drainage Kit (Pigtail)", img: "images/Picture34_NephrostomyDrainage.jpg", cat: "Urology" },
+    { name: "Malecot Nephrostomy Drainage Kit", img: "images/Picture35_MalecotNephros.jpg", cat: "Urology" },
+    { name: "Nephrostomy Tube", img: "images/Picture36_NephrostomyTube.jpg", cat: "Urology" },
+    { name: "Percutaneous Nephrostomy Pigtail Catheter", img: "images/Picture37_Percutaneous_Nephro.jpg", cat: "Urology" },
+    { name: "Pigtail Nephrostomy Drainage Catheter with Trocar", img: "images/Picture38_Pigtail_Nephro.jpg", cat: "Urology" },
+    { name: "Pigtail Catheter with Safety Mechanism", img: "images/Picture39_PigtailCatheterwithSafety.jpg", cat: "Urology" },
+    { name: "Re-Entry Malecot Catheter", img: "images/Picture40_Re_entryMalecot.jpg", cat: "Urology" },
+    { name: "Malecot Nephrostomy Catheter", img: "images/Picture41_MalecotNephrostCatheter.jpg", cat: "Urology" },
+    { name: "Suprapubic Malecot Catheter", img: "images/Picture42_SuprapubicMalecotCatheter.jpg", cat: "Urology" },
+    { name: "Suprapubic Cystostomy Kit", img: "images/Picture43_Suprapubic_Cystostomy.jpg", cat: "Urology" },
+    { name: "Suprapubic Drainage Kit with Silicone Balloon Catheter", img: "images/Picture44_SuprapubicDrainage.jpg", cat: "Urology" },
+    { name: "Ureteral Double J Stent with Pulling String", img: "images/Picture45_Ureteral_DJS_Pullingstring.jpg", cat: "Urology" },
+    { name: "Double J Stent", img: "images/Picture46_DJS.jpg", cat: "Urology" },
+    { name: "Urethral Stent", img: "images/Picture47_UrethralStent.jpg", cat: "Urology" },
+    { name: "Biopsy Forceps", img: "images/Picture48_BiopsyForceps.jpg", cat: "Urology" },
+    { name: "Grasping Forceps", img: "images/Picture49_GraspingForceps.jpg", cat: "Urology" },
+    { name: "PCNL Forceps", img: "images/Picture50_PCNLForceps.jpg", cat: "Urology" },
+    { name: "Stone Grasping Forceps", img: "images/Picture51_StoneGraspingForceps.jpg", cat: "Urology" },
+    { name: "Biprong Forceps", img: "images/Picture52_BiprongForceps.jpg", cat: "Urology" },
+    { name: "Stone Retrieval Basket", img: "images/Picture53_StoneRetrievalBasket.jpg", cat: "Urology" },
+    { name: "Stone Basket", img: "images/Picture54_StoneBasket.jpg", cat: "Urology" },
+    { name: "Perk PCNL Basket", img: "images/Picture55_PCNLBasket.jpg", cat: "Urology" },
+    { name: "Stone Retrieval Basket (Nitinol)", img: "images/Picture56_StoneRetrievalBasket.jpg", cat: "Urology" },
+    { name: "IP Needle", img: "images/Picture57_IPNeedle.jpg", cat: "Urology" },
+    { name: "Chiba Needle", img: "images/Picture58_ChibaNeedle.jpg", cat: "Urology" },
+    { name: "Introducer Needle", img: "images/Picture59_IntroducerNeedle.jpg", cat: "Urology" },
+    { name: "Hydro Twist Guidewire", img: "images/Picture60_HydroTwisterGuidewire.jpg", cat: "Urology" },
+    { name: "Hydrophilic Guidewire", img: "images/Picture61_HydrophilicGuidewire.jpg", cat: "Urology" },
+    { name: "Lunderquist Guidewire", img: "images/Picture62_LunderquistGuidewire.jpg", cat: "Urology" },
+    { name: "Fascial Dilator", img: "images/Picture64_FascialDilator.jpg", cat: "Urology" },
+    { name: "Double Step Dilator", img: "images/Picture65_DoubleStepDilator.jpg", cat: "Urology" },
+    { name: "Balloon Dilator (Catheter)", img: "images/Picture66_Balloon_Dilator.jpg", cat: "Urology" },
+    { name: "Tubal Cannulation", img: "images/Picture67_TubalCannulation.jpg", cat: "Urology" },
+    { name: "Abscess Drainage Kit", img: "images/Picture68_AbscessDrainageKit.jpg", cat: "Urology" },
+    { name: "Abscess Drainage Catheter with Trocar", img: "images/Picture69_AbscessDrainageCatheterwithTrocar.jpg", cat: "Urology" },
+    { name: "Abscess Drainage Catheter", img: "images/Picture70_AbscessDrainageC.jpg", cat: "Urology" },
+    { name: "Naso Jejunal Feeding Tube", img: "images/Picture71_NasoJejunal.jpg", cat: "Urology" },
+    { name: "Abscess Drainage Malecot Catheter", img: "images/Picture72_AbscessDrainageMalecotC.jpg", cat: "Urology" },
+    { name: "Abscess Drainage Malecot Catheter Kit", img: "images/Picture73_AbscessMalecotDrainageKit.jpg", cat: "Urology" },
+    { name: "Abscess Drainage Catheter Kit (Pigtail)", img: "images/Picture74_AbscessDrainKit.jpg", cat: "Urology" },
+    { name: "Abscess Drainage Pigtail Catheters with Safety Mechanism", img: "images/Picture75_AbscessDrainPigtailCSafetyMech.jpg", cat: "Urology" },
+    { name: "PTBD Set", img: "images/Picture76_PTBD_Set.jpg", cat: "Urology" },
+    { name: "Abscess Drainage Suprapubic Malecot Catheter", img: "images/Picture77_AbscessDrainSuprapubicMalecC.jpg", cat: "Urology" },
+    { name: "PTBD Catheter", img: "images/Picture78_PTBDCat.jpg", cat: "Urology" },
+    { name: "Biopsy Gun", img: "images/Picture79_BiopsyGun.jpg", cat: "Urology" },
+    { name: "Biopsy Needle", img: "images/Picture80_BiopsyNeedle.jpg", cat: "Urology" },
+    { name: "Magnum Biopsy Instrument", img: "images/Picture81_MagnumBiopsyInstrument.jpg", cat: "Urology" },
+
+// Gastroenterology
+    { name: "Gastroenterology", img: "images/Picture82_GastroEnterology.jpg", cat: "Gastroenterology" },
+    { name: "Biliary Stent (Standard)", img: "images/Picture83_BiliaryStent_Gastro.jpg", cat: "Gastroenterology" },
+    { name: "Biliary Stent (Amsterdam)", img: "images/Picture84_BiliaryStentAmsterdam_Gastro.jpg", cat: "Gastroenterology" },
+    { name: "Biliary Stent (Single Pigtail)", img: "images/Picture85_BiliaryStentSinglePigtail_Gastro.jpg", cat: "Gastroenterology" },
+    { name: "Biliary Stent (Double Pigtail)", img: "images/Picture86_BiliaryStentDoublePigtail_Gastro.jpg", cat: "Gastroenterology" },
+    { name: "Biliary Stent (Straight)", img: "images/Picture87_BiliaryStentStraight_Gastro.jpg", cat: "Gastroenterology" },
+    { name: "Biliary Stent (Pancreatic)", img: "images/Picture88_BiliaryStentPancreatic_Gastro.jpg", cat: "Gastroenterology" },
+    { name: "Naso Biliary Drainage Catheter", img: "images/Picture89_NasoBiliaryDrainC_Gastro.jpg", cat: "Gastroenterology" },
+    { name: "Abscess Drainage Sets (Pigtail Type)", img: "images/Picture90_Abscess_DrainageSet_Pigtail_Gastro.jpg", cat: "Gastroenterology" },
+    { name: "Abscess Drainage Sets (Malecot Type)", img: "images/Picture91_Abscess_DrainSet_MalecotType_Gastro.jpg", cat: "Gastroenterology" },
+    { name: "IP Needle", img: "images/Picture92_IPNNeedle_Gastro.jpg", cat: "Gastroenterology" },
+    { name: "Chiba Needle", img: "images/Picture93_ChibaNeedle_Gastro.jpg", cat: "Gastroenterology" },
+    { name: "Introducer Needle", img: "images/Picture94_IntroducerNeedle_Gastro.jpg", cat: "Gastroenterology" },
+    { name: "Hydro Twister Guide Wire", img: "images/Picture95_HydroTwisterGuidewire_Gastro.jpg", cat: "Gastroenterology" },
+    { name: "Hydrophilic Guide Wire", img: "images/Picture96_Hydrophilic_Guidewire_Gastro.jpg", cat: "Gastroenterology" },
+    { name: "PTFE Guide Wire", img: "images/Picture97_PTFE_Guidewire_Gastro.jpg", cat: "Gastroenterology" },
+    { name: "Sclerotherapy Needle", img: "images/Picture98_SclerotherapyNeedle_Gastro.jpg", cat: "Gastroenterology" },
+    { name: "Bite Block", img: "images/Picture99_BiteBlock_Gastro.jpg", cat: "Gastroenterology" },
+    { name: "Cleaning Brush", img: "images/Picture100_CleaningBrush_Gastro.jpg", cat: "Gastroenterology" },
+    { name: "Colonoscopy Pants", img: "images/Picture101_ColonoscopyPants_Gastro.jpg", cat: "Gastroenterology" },
+
+// Gynaecology
+    { name: "Gynaecology", img: "images/Picture102_Gynaecology.jpg", cat: "Gynaecology" },
+    { name: "IUI", img: "images/Picture103_IUI_Gynaecology.jpg", cat: "Gynaecology" }];
+
+function showCategory(category) {
+const grid = document.getElementById("grid");
+grid.innerHTML = "";
+
+const filtered = category === "all"
+? products
+: products.filter(p => p.cat === category);
+
+filtered.forEach(p => {
+grid.innerHTML += `
+<div class="product-card">
+<img src="${p.img}" alt="${p.name}" onclick="openLightbox(this.src)">
+<h3>${p.name}</h3>
+</div>
+`;
+});
+}
+
+function setLang(lang) {
+document.querySelectorAll("[data-en]").forEach(el => {
+el.innerText = el.getAttribute("data-" + lang);
+});
+}
+
+// INIT
+setLang('en');
+showCategory("all");
+
+// LIGHTBOX OPEN
+function openLightbox(src) {
+    const lightbox = document.getElementById("lightbox");
+    const img = document.getElementById("lightbox-img");
+
+    img.src = src;
+    lightbox.style.display = "flex";
+}
+
+// LIGHTBOX CLOSE
+document.getElementById("close").onclick = function () {
+    document.getElementById("lightbox").style.display = "none";
+};
+
+// Klick außerhalb vom Bild schließt auch
+document.getElementById("lightbox").addEventListener("click", function (e) {
+    if (e.target.id === "lightbox") {
+        this.style.display = "none";
+    }
+});
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+        document.getElementById("lightbox").style.display = "none";
+    }
+});
+
+</script>
+
+</body>
+</html>
